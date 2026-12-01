@@ -28,7 +28,7 @@
             blush: {
               50: '#FFF8F8',
               100: '#FFF0F0',
-              200: '#FFF7EB', // Primary requested blush rose
+              200: '#FFDDDD', // Primary requested blush rose
               300: '#F9BDBD',
               400: '#F29191',
               500: '#E11D48',
@@ -124,6 +124,26 @@
           </p>
         </div>
 
+        <!-- Sign in with Google Primary Button -->
+        <div class="space-y-3">
+          <button type="button" id="googleSignInBtn"
+            class="w-full py-3.5 px-4 rounded-2xl bg-white hover:bg-blush-50 border-2 border-blush-300 text-slate-800 font-bold text-sm shadow-xs transition flex items-center justify-center gap-3">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+            </svg>
+            <span data-i18n="googleSignInBtn">Sign in with Google</span>
+          </button>
+
+          <div class="relative flex py-1 items-center">
+            <div class="flex-grow border-t border-blush-200"></div>
+            <span class="flex-shrink mx-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400" data-i18n="orEmailText">OR CONTINUE WITH EMAIL</span>
+            <div class="flex-grow border-t border-blush-200"></div>
+          </div>
+        </div>
+
         <form id="signupForm" class="space-y-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="fullNameLabel">Full Name</label>
@@ -141,6 +161,16 @@
             <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="passwordLabel">Create Password</label>
             <input type="password" id="signupPassword" required minlength="4" placeholder="••••••••"
               class="w-full px-4 py-3 rounded-2xl bg-blush-50/60 border border-blush-300 text-sm font-medium text-slate-900 focus:outline-none focus:bg-white focus:border-blush-500 transition" />
+          </div>
+
+          <!-- Remember Me Checkbox -->
+          <div class="flex items-center justify-between pt-0.5">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <input type="checkbox" id="rememberMeCheckbox" checked
+                class="w-4 h-4 rounded border-blush-300 text-blush-600 focus:ring-blush-500 accent-blush-600 cursor-pointer" />
+              <span class="text-xs font-bold text-slate-700" data-i18n="rememberMeLabel">Remember me on this device</span>
+            </label>
+            <span class="text-[11px] text-slate-400" id="rememberMeHint" data-i18n="rememberMeHintOn">Stays signed in</span>
           </div>
 
           <button type="submit"
@@ -205,16 +235,25 @@
           </div>
 
           <!-- Quick Add New Fixed Category Inline Row -->
-          <div class="flex flex-col sm:flex-row gap-2 pt-2">
-            <input type="text" id="newOnboardingCatName" placeholder="New category (e.g., Land Fund)"
-              class="flex-1 px-3.5 py-2.5 rounded-xl bg-blush-50 border border-blush-300 text-xs sm:text-sm focus:outline-none focus:bg-white focus:border-blush-500" />
-            <div class="flex gap-2">
-              <input type="number" id="newOnboardingCatAmt" placeholder="Amount (रू)" min="0"
-                class="w-28 sm:w-32 px-3 py-2.5 rounded-xl bg-blush-50 border border-blush-300 text-xs sm:text-sm font-bold focus:outline-none focus:bg-white focus:border-blush-500" />
-              <button type="button" id="addOnboardingCatBtn"
-                class="px-3.5 py-2.5 rounded-xl bg-blush-200 hover:bg-blush-300 text-blush-700 font-bold text-xs whitespace-nowrap transition">
-                <i class="fa-solid fa-plus mr-1"></i><span data-i18n="addBtn">Add</span>
-              </button>
+          <div class="p-3 rounded-2xl bg-blush-50/70 border border-blush-200 space-y-2 mt-2">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="newOnboardingCatName" placeholder="New category (e.g., Land Fund)"
+                class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-blush-300 text-xs sm:text-sm focus:outline-none focus:border-blush-500" />
+              <div class="flex gap-2">
+                <input type="number" id="newOnboardingCatAmt" placeholder="Amount (रू)" min="0"
+                  class="w-28 sm:w-32 px-3 py-2 rounded-xl bg-white border border-blush-300 text-xs sm:text-sm font-bold focus:outline-none focus:border-blush-500" />
+                <select id="newOnboardingCatReturnMonth" class="px-2.5 py-2 rounded-xl bg-white border border-blush-300 text-xs font-semibold text-slate-700 focus:outline-none"></select>
+                <select id="newOnboardingCatReturnYear" class="px-2.5 py-2 rounded-xl bg-white border border-blush-300 text-xs font-semibold text-slate-700 focus:outline-none"></select>
+                <button type="button" id="addOnboardingCatBtn"
+                  class="px-3.5 py-2 rounded-xl bg-blush-200 hover:bg-blush-300 text-blush-700 font-bold text-xs whitespace-nowrap transition">
+                  <i class="fa-solid fa-plus mr-1"></i><span data-i18n="addBtn">Add</span>
+                </button>
+              </div>
+            </div>
+            <!-- Live 1-Year Trajectory Preview in Onboarding -->
+            <div class="flex items-center justify-between text-[11px] text-slate-600 pt-1 border-t border-blush-200/60">
+              <span data-i18n="onbYearTrajectoryLabel">Projected 1-Year (12-Month) Collection:</span>
+              <span id="onboardingOneYearTrajectory" class="font-extrabold text-blush-700">रू 6,00,000 / year</span>
             </div>
           </div>
         </div>
@@ -287,8 +326,10 @@
 
           <!-- User Profile / Sign Out Menu Trigger -->
           <button id="openProfileSettingsBtn" title="Account & 12:00 PM Reminder Settings"
-            class="w-9 h-9 rounded-xl bg-white hover:bg-blush-100 border border-blush-300 text-slate-700 flex items-center justify-center transition">
-            <i class="fa-solid fa-user-gear text-sm text-blush-600"></i>
+            class="px-2.5 h-9 rounded-xl bg-white hover:bg-blush-100 border border-blush-300 text-slate-700 flex items-center gap-2 transition">
+            <img id="headerUserAvatar" src="" alt="" class="hidden w-6 h-6 rounded-full object-cover border border-blush-300" />
+            <i id="headerUserIcon" class="fa-solid fa-user-gear text-sm text-blush-600"></i>
+            <span id="headerUserBadgeName" class="hidden md:inline text-xs font-bold text-slate-800 max-w-[90px] truncate">Account</span>
           </button>
         </div>
       </div>
@@ -459,63 +500,42 @@
         </div>
       </section>
 
-      <!-- Transaction Ledger & Backup Tools -->
-      <section class="bg-white rounded-3xl border border-blush-200 shadow-2xs p-5 sm:p-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-blush-100">
+      <!-- 1-Year & Until-Return Collection Trajectory Section -->
+      <section class="bg-white rounded-3xl border border-blush-200 shadow-2xs p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-blush-100">
           <div>
-            <h3 class="font-display text-lg font-extrabold text-slate-900" data-i18n="ledgerHeading">Savings Ledger & History</h3>
-            <p class="text-xs sm:text-sm text-slate-500" data-i18n="ledgerSub">Complete log of recurring Pay-Day separations and additional top-ups</p>
+            <div class="flex items-center gap-2">
+              <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900" data-i18n="trajectoryHeading">
+                1-Year & Maturity Return Trajectory (BS 2083 – Return Date)
+              </h3>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blush-200 text-blush-700" data-i18n="trajectoryLiveBadge">
+                Projected Growth
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5" data-i18n="trajectorySub">
+              Cumulative sum collected within the 12-month Nepali year and projected corpus by each bucket's Return Date.
+            </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="filterMonthSelect" class="px-3 py-2 rounded-xl border border-blush-200 bg-blush-50/70 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:border-blush-500">
-              <option value="ALL">All Nepali Months</option>
-            </select>
-
-            <select id="filterCategorySelect" class="px-3 py-2 rounded-xl border border-blush-200 bg-blush-50/70 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:border-blush-500">
-              <option value="ALL">All Categories</option>
-            </select>
-
-            <button id="exportCsvBtn" class="px-3 py-2 rounded-xl border border-blush-200 hover:bg-blush-100 text-slate-700 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-file-csv text-blush-600"></i>
-              <span>CSV</span>
-            </button>
-
-            <button id="backupJsonBtn" class="px-3 py-2 rounded-xl border border-blush-200 hover:bg-blush-100 text-slate-700 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-download text-blush-600"></i>
-              <span data-i18n="backupBtn">Backup</span>
-            </button>
-
-            <label class="px-3 py-2 rounded-xl border border-blush-200 hover:bg-blush-100 text-slate-700 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
-              <i class="fa-solid fa-upload text-blush-600"></i>
-              <span data-i18n="restoreBtn">Restore</span>
-              <input type="file" id="restoreJsonInput" accept=".json" class="hidden" />
-            </label>
+          <div class="flex items-center gap-3 bg-blush-50 border border-blush-200 rounded-2xl px-4 py-2.5">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500" data-i18n="yearlyCollectedSumLabel">
+                1-Year Projected Sum (12 Months)
+              </div>
+              <div id="dashboardOneYearTotalCorpus" class="font-display text-lg sm:text-xl font-extrabold text-blush-700">
+                रू 6,00,000
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="overflow-x-auto mt-4">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-blush-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                <th class="py-3 px-3" data-i18n="colDate">Nepali Date (BS)</th>
-                <th class="py-3 px-3" data-i18n="colCategory">Category</th>
-                <th class="py-3 px-3" data-i18n="colType">Entry Type</th>
-                <th class="py-3 px-3" data-i18n="colNote">Note / Remark</th>
-                <th class="py-3 px-3 text-right" data-i18n="colAmount">Amount (NPR)</th>
-                <th class="py-3 px-3 text-right" data-i18n="colActions">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="ledgerTableBody" class="divide-y divide-blush-100 text-sm"></tbody>
-          </table>
-        </div>
-
-        <div id="emptyLedgerState" class="hidden py-10 text-center">
-          <div class="w-12 h-12 rounded-full bg-blush-100 text-blush-500 flex items-center justify-center mx-auto mb-3">
-            <i class="fa-solid fa-receipt text-lg"></i>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 relative min-h-[240px] w-full">
+            <canvas id="yearlyTrajectoryChart"></canvas>
           </div>
-          <p class="text-sm font-bold text-slate-700" data-i18n="emptyLedgerTitle">No savings records match this filter</p>
-          <p class="text-xs text-slate-500 mt-1" data-i18n="emptyLedgerSub">Log your monthly savings separation or add an extra top-up.</p>
+          <div class="lg:col-span-4 space-y-2.5" id="maturityMilestonesList">
+            <!-- Populated dynamically with each category's Return Date & Maturity Sum -->
+          </div>
         </div>
       </section>
     </main>
@@ -529,204 +549,98 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: 12:00 PM DAILY PAY-DAY NOTIFICATION & SALARY CHECK-IN MODAL  -->
+  <!-- MODAL 3: ADD / EDIT FIXED CATEGORY MODAL (WITH RETURN DATE & TRAJECTORY) -->
   <!-- ===================================================================== -->
-  <div id="noonReminderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-blush-300 overflow-hidden my-auto">
-      <!-- Blush Header -->
-      <div class="bg-gradient-to-r from-blush-200 via-blush-100 to-white px-6 py-5 border-b border-blush-300 flex items-start justify-between">
-        <div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-blush-300 text-blush-700 text-xs font-extrabold mb-2 shadow-2xs">
-            <i class="fa-solid fa-clock"></i>
-            <span id="noonModalBadge">12:00 PM Daily Tijori Check-In • Mangsir 3, 2083</span>
-          </div>
-          <h3 class="font-display text-xl font-extrabold text-slate-900" data-i18n="noonModalTitle">
-            It's 12:00 PM — Separate Your Monthly Recurring Savings?
-          </h3>
-          <p class="text-xs text-slate-600 mt-1" data-i18n="noonModalSubtitle">
-            Confirm your fixed monthly allocations below, or let us know if your salary hasn't been credited yet.
-          </p>
-        </div>
-        <button type="button" data-close-modal="noonReminderModal" class="text-slate-500 hover:text-slate-900 p-1.5 rounded-xl bg-white/80">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-      </div>
-
-      <div class="p-6 space-y-5 max-h-[78vh] overflow-y-auto">
-        <!-- Salary Not Credited Snooze Options Box -->
-        <div class="p-4 rounded-2xl bg-blush-50 border border-blush-300 space-y-2.5">
-          <div class="flex items-center gap-2 text-xs font-extrabold text-blush-700 uppercase tracking-wide">
-            <i class="fa-solid fa-hourglass-half"></i>
-            <span data-i18n="salaryNotCreditedHeading">Salary Not Credited Yet? Snooze Reminder:</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button type="button" id="snoozeSixHoursBtn"
-              class="py-2.5 px-3.5 rounded-xl bg-white hover:bg-blush-200/70 border border-blush-300 text-left transition flex items-center gap-2.5 shadow-2xs">
-              <div class="w-8 h-8 rounded-lg bg-blush-200 text-blush-700 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-clock-rotate-left text-xs"></i>
-              </div>
-              <div>
-                <div class="text-xs font-extrabold text-slate-900" data-i18n="snooze6hTitle">Remind in 6 Hours</div>
-                <div class="text-[11px] text-slate-500" data-i18n="snooze6hSub">Today at 6:00 PM (+6 hrs)</div>
-              </div>
-            </button>
-
-            <button type="button" id="snoozeTomorrowNoonBtn"
-              class="py-2.5 px-3.5 rounded-xl bg-white hover:bg-blush-200/70 border border-blush-300 text-left transition flex items-center gap-2.5 shadow-2xs">
-              <div class="w-8 h-8 rounded-lg bg-blush-200 text-blush-700 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-calendar-day text-xs"></i>
-              </div>
-              <div>
-                <div class="text-xs font-extrabold text-slate-900" data-i18n="snoozeTomorrowTitle">Remind Tomorrow</div>
-                <div class="text-[11px] text-slate-500" data-i18n="snoozeTomorrowSub">Next day at 12:00 PM</div>
-              </div>
-            </button>
-          </div>
-        </div>
-
-        <!-- Fixed Monthly Categories Form -->
-        <form id="payDaySeparationForm" class="space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600" data-i18n="separateBucketsLabel">
-              Your Fixed Monthly Categories
-            </span>
-            <button type="button" id="fillDefaultTargetsBtn" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blush-200 text-blush-700 hover:bg-blush-300 transition">
-              Reset to Fixed Plan
-            </button>
-          </div>
-
-          <div id="payDayCategoryInputs" class="space-y-2.5">
-            <!-- Populated dynamically -->
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="optionalNoteLabel">Optional Note</label>
-            <input type="text" id="payDayNoteInput" placeholder="e.g., Salary credited, separated monthly savings"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50/60 border border-blush-300 text-sm focus:outline-none focus:bg-white focus:border-blush-500" />
-          </div>
-
-          <!-- Total Summary Bar -->
-          <div class="bg-blush-200/60 border border-blush-300 rounded-2xl p-4 flex items-center justify-between">
-            <div>
-              <span class="text-xs font-extrabold text-blush-700 uppercase tracking-wide" data-i18n="totalToSeparateLabel">Total Savings to Separate</span>
-              <p class="text-[11px] text-slate-600" id="payDaySummaryMonth">Mangsir 3, 2083</p>
-            </div>
-            <div id="payDayModalTotal" class="font-display text-2xl font-extrabold text-slate-900">रू 0</div>
-          </div>
-
-          <div class="flex items-center justify-end gap-2.5 pt-1">
-            <button type="button" data-close-modal="noonReminderModal"
-              class="px-4 py-2.5 rounded-xl border border-blush-300 text-slate-600 hover:bg-blush-50 text-xs sm:text-sm font-bold">
-              Close
-            </button>
-            <button type="submit"
-              class="px-5 py-3 rounded-xl bg-blush-600 hover:bg-blush-700 text-white text-xs sm:text-sm font-bold shadow-sm flex items-center gap-2">
-              <i class="fa-solid fa-check-circle"></i>
-              <span data-i18n="confirmSeparateBtn">Yes, Separate Monthly Savings</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: ADD ADDITIONAL SAVINGS TOP-UP                                -->
-  <!-- ===================================================================== -->
-  <div id="additionalSavingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-blush-300 overflow-hidden">
+  <div id="categoryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-blush-300 overflow-hidden my-auto">
       <div class="bg-blush-200 px-6 py-4 border-b border-blush-300 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-xl bg-white text-blush-600 flex items-center justify-center shadow-2xs">
-            <i class="fa-solid fa-plus"></i>
-          </div>
-          <div>
-            <h3 class="font-display text-base font-extrabold text-slate-900" data-i18n="addExtraModalTitle">Add Additional Savings</h3>
-            <p class="text-[11px] text-slate-600" data-i18n="addExtraModalSub">Top up any category with extra savings anytime</p>
-          </div>
-        </div>
-        <button type="button" data-close-modal="additionalSavingsModal" class="text-slate-600 hover:text-slate-900 p-1">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <form id="additionalSavingsForm" class="p-6 space-y-4">
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Nepali Month</label>
-            <select id="addSavingMonth" class="w-full px-3 py-2.5 rounded-xl border border-blush-300 text-sm font-semibold focus:outline-none focus:border-blush-500 bg-white"></select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Day (Gate)</label>
-            <input type="number" id="addSavingDay" min="1" max="32" value="15" required
-              class="w-full px-3 py-2.5 rounded-xl border border-blush-300 text-sm font-semibold focus:outline-none focus:border-blush-500" />
-          </div>
-        </div>
-
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Destination Tijori Category</label>
-          <select id="addSavingCategory" class="w-full px-3 py-2.5 rounded-xl border border-blush-300 text-sm font-semibold focus:outline-none focus:border-blush-500 bg-white"></select>
+          <h3 id="categoryModalTitle" class="font-display text-base font-extrabold text-slate-900">New Fixed Savings Category</h3>
+          <p class="text-[11px] text-slate-600" data-i18n="catModalSub">Set monthly saving amount, return date & preview 1-year trajectory</p>
         </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Additional Amount (NPR)</label>
-          <div class="relative">
-            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-nepali font-extrabold text-blush-600">रू</span>
-            <input type="number" id="addSavingAmount" min="1" step="any" required placeholder="5000"
-              class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-blush-300 text-base font-extrabold text-slate-900 focus:outline-none focus:border-blush-500" />
-          </div>
-          <div class="flex flex-wrap gap-1.5 mt-2">
-            <button type="button" class="quick-amt-chip px-2.5 py-1 rounded-lg bg-blush-100 hover:bg-blush-200 text-blush-700 text-xs font-bold transition" data-amt="1000">+रू 1,000</button>
-            <button type="button" class="quick-amt-chip px-2.5 py-1 rounded-lg bg-blush-100 hover:bg-blush-200 text-blush-700 text-xs font-bold transition" data-amt="2500">+रू 2,500</button>
-            <button type="button" class="quick-amt-chip px-2.5 py-1 rounded-lg bg-blush-100 hover:bg-blush-200 text-blush-700 text-xs font-bold transition" data-amt="5000">+रू 5,000</button>
-            <button type="button" class="quick-amt-chip px-2.5 py-1 rounded-lg bg-blush-100 hover:bg-blush-200 text-blush-700 text-xs font-bold transition" data-amt="10000">+रू 10,000</button>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Note / Source (Optional)</label>
-          <input type="text" id="addSavingNote" placeholder="e.g., Bonus, Freelance project, Gift"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-blush-300 text-sm focus:outline-none focus:border-blush-500" />
-        </div>
-
-        <div class="flex items-center justify-end gap-2.5 pt-2">
-          <button type="button" data-close-modal="additionalSavingsModal" class="px-4 py-2.5 rounded-xl border border-blush-300 text-slate-600 hover:bg-blush-50 text-xs font-bold">
-            Cancel
-          </button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-blush-600 hover:bg-blush-700 text-white text-xs sm:text-sm font-bold shadow-xs">
-            Save to Tijori
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: ADD / EDIT FIXED CATEGORY MODAL                              -->
-  <!-- ===================================================================== -->
-  <div id="categoryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-blush-300 overflow-hidden">
-      <div class="bg-blush-200 px-6 py-4 border-b border-blush-300 flex items-center justify-between">
-        <h3 id="categoryModalTitle" class="font-display text-base font-extrabold text-slate-900">New Fixed Savings Category</h3>
         <button type="button" data-close-modal="categoryModal" class="text-slate-600 hover:text-slate-900 p-1">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <form id="categoryForm" class="p-6 space-y-4">
+      <form id="categoryForm" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
         <input type="hidden" id="editCategoryId" value="" />
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Category Name</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="catNameLabel">Category Name</label>
           <input type="text" id="categoryNameInput" required placeholder="e.g., Land / Home Fund"
             class="w-full px-3.5 py-2.5 rounded-xl border border-blush-300 text-sm font-semibold focus:outline-none focus:border-blush-500" />
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Monthly Recurring Amount (NPR)</label>
-          <div class="relative">
-            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-nepali font-extrabold text-blush-600">रू</span>
-            <input type="number" id="categoryTargetInput" min="0" step="any" required placeholder="10000"
-              class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-blush-300 text-sm font-extrabold focus:outline-none focus:border-blush-500" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="catMonthlyAmtLabel">Monthly Recurring Amount (NPR)</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-nepali font-extrabold text-blush-600">रू</span>
+              <input type="number" id="categoryTargetInput" min="0" step="any" required placeholder="10000"
+                class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-blush-300 text-sm font-extrabold focus:outline-none focus:border-blush-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="catAnnualRateLabel">Expected Annual Return (% p.a.)</label>
+            <div class="relative">
+              <input type="number" id="categoryRateInput" min="0" max="50" step="0.5" value="8"
+                class="w-full pl-3.5 pr-8 py-2.5 rounded-xl border border-blush-300 text-sm font-bold focus:outline-none focus:border-blush-500" />
+              <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Return / Maturity Date Selector + Quick Presets -->
+        <div class="p-3.5 rounded-2xl bg-blush-50 border border-blush-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-extrabold text-blush-700 uppercase tracking-wide" data-i18n="returnDateHeading">
+              Saving Return / Maturity Date (BS)
+            </label>
+            <span id="catReturnCountdownBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white border border-blush-300 text-blush-700">
+              In 12 months
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <select id="categoryReturnMonthInput" class="px-3 py-2 rounded-xl border border-blush-300 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:border-blush-500"></select>
+            <select id="categoryReturnYearInput" class="px-3 py-2 rounded-xl border border-blush-300 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:border-blush-500"></select>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="return-preset-btn px-2.5 py-1 rounded-lg bg-white hover:bg-blush-200 border border-blush-300 text-blush-700 text-[11px] font-bold transition" data-months="6">+6 Months</button>
+            <button type="button" class="return-preset-btn px-2.5 py-1 rounded-lg bg-white hover:bg-blush-200 border border-blush-300 text-blush-700 text-[11px] font-bold transition" data-months="12">+1 Year</button>
+            <button type="button" class="return-preset-btn px-2.5 py-1 rounded-lg bg-white hover:bg-blush-200 border border-blush-300 text-blush-700 text-[11px] font-bold transition" data-months="24">+2 Years</button>
+            <button type="button" class="return-preset-btn px-2.5 py-1 rounded-lg bg-white hover:bg-blush-200 border border-blush-300 text-blush-700 text-[11px] font-bold transition" data-months="60">+5 Years</button>
+          </div>
+        </div>
+
+        <!-- Live Trajectory Preview Box inside Modal -->
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-blush-200/70 via-blush-100/70 to-white border border-blush-300 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-chart-line text-blush-600"></i>
+              <span data-i18n="modalTrajectoryTitle">Collection Trajectory Preview</span>
+            </span>
+            <span class="text-[11px] font-semibold text-slate-600" id="modalTrajectoryReturnLabel">Until Mangsir 2084</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-2.5 rounded-xl bg-white border border-blush-200">
+              <div class="text-[10px] font-bold uppercase text-slate-500" data-i18n="withinOneYearLabel">Collected Within 1 Year</div>
+              <div id="modalOneYearSum" class="font-display text-base font-extrabold text-slate-900 mt-0.5">रू 1,20,000</div>
+              <div id="modalOneYearWithReturn" class="text-[10px] font-semibold text-blush-700">With est. return: रू 1,25,200</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white border border-blush-200">
+              <div class="text-[10px] font-bold uppercase text-slate-500" data-i18n="atReturnDateLabel">Total at Return Date</div>
+              <div id="modalMaturitySum" class="font-display text-base font-extrabold text-blush-700 mt-0.5">रू 1,25,200</div>
+              <div id="modalMaturityMonthsText" class="text-[10px] font-semibold text-slate-500">12 monthly deposits</div>
+            </div>
+          </div>
+
+          <!-- Mini Visual Trajectory Curve inside Modal -->
+          <div class="h-28 w-full bg-white/90 rounded-xl p-2 border border-blush-200">
+            <canvas id="categoryModalTrajectoryChart"></canvas>
           </div>
         </div>
 
@@ -816,9 +730,19 @@
       </div>
 
       <div class="p-6 space-y-4">
-        <div class="p-4 rounded-2xl bg-blush-50 border border-blush-200 space-y-1">
-          <div class="text-sm font-extrabold text-slate-900" id="profileDisplayName">User</div>
-          <div class="text-xs text-slate-500" id="profileDisplayContact">user@example.com</div>
+        <div class="p-4 rounded-2xl bg-blush-50 border border-blush-200 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full bg-blush-200 text-blush-700 font-extrabold flex items-center justify-center shrink-0" id="profileInitialsBadge">
+              P
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-extrabold text-slate-900 truncate" id="profileDisplayName">User</div>
+              <div class="text-xs text-slate-500 truncate" id="profileDisplayContact">user@example.com</div>
+            </div>
+          </div>
+          <span id="profileAuthProviderBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-blush-300 text-blush-700 shrink-0">
+            Remembered
+          </span>
         </div>
 
         <div class="p-4 rounded-2xl border border-blush-200 space-y-2">
@@ -837,13 +761,60 @@
         <div class="flex items-center justify-between pt-2 border-t border-blush-100">
           <button type="button" id="signOutBtn" class="px-4 py-2.5 rounded-xl border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-bold flex items-center gap-1.5">
             <i class="fa-solid fa-right-from-bracket"></i>
-            <span>Sign Out / Re-run Onboarding</span>
+            <span>Sign Out</span>
           </button>
           <button type="button" data-close-modal="profileSettingsModal" class="px-4 py-2.5 rounded-xl bg-blush-600 text-white text-xs font-bold">
             Done
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 7: GOOGLE ACCOUNT PICKER MODAL (Seamless Google Sign-In)        -->
+  <!-- ===================================================================== -->
+  <div id="googlePickerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl border border-blush-300 overflow-hidden">
+      <div class="px-6 pt-6 pb-4 text-center border-b border-blush-100">
+        <div class="w-11 h-11 rounded-2xl bg-blush-100 border border-blush-200 flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-lg font-extrabold text-slate-900">Choose a Google Account</h3>
+        <p class="text-xs text-slate-500 mt-0.5">to continue to <strong class="text-blush-700">Tijori (तिजोरी)</strong></p>
+      </div>
+
+      <form id="googleQuickAccountForm" class="p-5 space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Google Name</label>
+          <input type="text" id="googleAccountNameInput" required placeholder="e.g., Pratigya Sharma"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-blush-300 text-sm font-semibold focus:outline-none focus:border-blush-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Gmail Address</label>
+          <input type="email" id="googleAccountEmailInput" required placeholder="pratigya@gmail.com"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-blush-300 text-sm font-semibold focus:outline-none focus:border-blush-500" />
+        </div>
+
+        <label class="inline-flex items-center gap-2 pt-1 cursor-pointer select-none">
+          <input type="checkbox" id="googleRememberMeCheckbox" checked class="w-4 h-4 rounded accent-blush-600 cursor-pointer" />
+          <span class="text-xs font-bold text-slate-700">Remember me on this device</span>
+        </label>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="googlePickerModal" class="px-4 py-2 rounded-xl border border-blush-300 text-slate-600 text-xs font-bold">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-blush-600 hover:bg-blush-700 text-white text-xs font-bold shadow-xs">
+            Continue with Google
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -884,6 +855,7 @@
 
       // 1. BIKRAM SAMBAT (BS) CALENDAR DATA
       const BS_YEAR = 2083;
+      const BS_YEARS_LIST = [2083, 2084, 2085, 2086, 2087, 2088, 2090];
       const NEPALI_MONTHS = [
         { index: 0, en: 'Baisakh', np: 'बैशाख', days: 31 },
         { index: 1, en: 'Jestha', np: 'जेठ', days: 31 },
@@ -907,18 +879,24 @@
           signupTag: 'Bikram Sambat Pay-Day Ritual',
           signupTitle: 'Welcome to Tijori',
           signupSubtitle: 'Pay yourself first every Nepali month. Set your fixed buckets once and get a gentle 12:00 PM reminder on pay day.',
+          googleSignInBtn: 'Sign in with Google',
+          orEmailText: 'OR CONTINUE WITH EMAIL',
           fullNameLabel: 'Full Name',
           contactLabel: 'Email or Mobile Number',
           passwordLabel: 'Create Password',
+          rememberMeLabel: 'Remember me on this device',
+          rememberMeHintOn: 'Stays signed in',
+          rememberMeHintOff: 'Session only',
           continueToPlanBtn: 'Continue to Monthly Savings Plan',
           orText: 'OR',
           tryDemoBtn: 'Try Instant Demo Account (BS 2083 Data)',
           planStepTag: 'Step 2 of 2 • Personalize Your Tijori',
           planStepTitle: 'Set Your Monthly Total & Fixed Categories',
-          planStepSubtitle: 'How much total money do you want to save each Nepali month, and how should it be divided?',
+          planStepSubtitle: 'How much total money do you want to save each Nepali month, and when will it return?',
           totalMonthlyGoalLabel: 'Total Monthly Saving Target (NPR)',
           askedAtNoonNote: 'Prompted daily at 12:00 PM on pay day',
-          fixedBucketsLabel: 'Monthly Fixed Savings Categories',
+          fixedBucketsLabel: 'Monthly Fixed Savings Categories & Return Dates',
+          onbYearTrajectoryLabel: 'Projected 1-Year (12-Month) Collection:',
           addBtn: 'Add',
           backBtn: 'Back',
           launchTijoriBtn: 'Open My Tijori Dashboard',
@@ -935,6 +913,18 @@
           donutChartTitle: 'Tijori Bucket Breakdown',
           donutChartSub: 'Total wealth distribution across categories',
           allTimeBadge: 'All-Time',
+          trajectoryHeading: '1-Year & Maturity Return Trajectory (BS 2083 – Return Date)',
+          trajectoryLiveBadge: 'Projected Growth',
+          trajectorySub: 'Cumulative sum collected within the 12-month Nepali year and projected corpus by each bucket\'s Return Date.',
+          yearlyCollectedSumLabel: '1-Year Projected Sum (12 Months)',
+          catModalSub: 'Set monthly saving amount, return date & preview 1-year trajectory',
+          catNameLabel: 'Category Name',
+          catMonthlyAmtLabel: 'Monthly Recurring Amount (NPR)',
+          catAnnualRateLabel: 'Expected Annual Return (% p.a.)',
+          returnDateHeading: 'Saving Return / Maturity Date (BS)',
+          modalTrajectoryTitle: 'Collection Trajectory Preview',
+          withinOneYearLabel: 'Collected Within 1 Year',
+          atReturnDateLabel: 'Total at Return Date',
           ledgerHeading: 'Savings Ledger & History',
           ledgerSub: 'Complete log of recurring Pay-Day separations and additional top-ups',
           backupBtn: 'Backup',
@@ -967,18 +957,24 @@
           signupTag: 'विक्रम संवत् तलब बचत नियम',
           signupTitle: 'तिजोरी (Tijori) मा स्वागत छ',
           signupSubtitle: 'प्रत्येक नेपाली महिनामा पहिले आफ्नो लागि बचत गर्नुहोस्। निश्चित शीर्षकहरू तय गर्नुहोस् र दिउँसो १२:०० बजे रिमाइन्डर पाउनुहोस्।',
+          googleSignInBtn: 'गुगल (Google) मार्फत साइन इन गर्नुहोस्',
+          orEmailText: 'वा इमेल बाट जारी राख्नुहोस्',
           fullNameLabel: 'पूरा नाम',
           contactLabel: 'इमेल वा मोबाइल नम्बर',
           passwordLabel: 'पासवर्ड बनाउनुहोस्',
+          rememberMeLabel: 'यस डिभाइसमा मलाई सम्झनुहोस् (Remember me)',
+          rememberMeHintOn: 'लग-इन रहिरहनेछ',
+          rememberMeHintOff: 'यो सेसन मात्र',
           continueToPlanBtn: 'मासिक बचत योजनामा जानुहोस्',
           orText: 'वा',
           tryDemoBtn: 'डेमो खाता तुरुन्तै हेर्नुहोस् (२०८३ डाटा)',
           planStepTag: 'चरण २ / २ • आफ्नो तिजोरी मिलाउनुहोस्',
-          planStepTitle: 'कुल मासिक बचत र निश्चित शीर्षकहरू तोक्नुहोस्',
-          planStepSubtitle: 'प्रत्येक नेपाली महिनामा कुल कति रकम बचत गर्ने लक्ष्य छ र कुन शीर्षकमा कति राख्ने?',
+          planStepTitle: 'कुल मासिक बचत र फिर्ता मिति तोक्नुहोस्',
+          planStepSubtitle: 'प्रत्येक नेपाली महिनामा कुल कति रकम बचत गर्ने र कहिले फिर्ता लिने लक्ष्य छ?',
           totalMonthlyGoalLabel: 'कुल मासिक बचत लक्ष्य (रू)',
           askedAtNoonNote: 'प्रत्येक दिन दिउँसो १२:०० बजे सोधिनेछ',
-          fixedBucketsLabel: 'मासिक निश्चित बचत शीर्षकहरू',
+          fixedBucketsLabel: 'मासिक निश्चित बचत शीर्षक र फिर्ता मिति',
+          onbYearTrajectoryLabel: '१ वर्ष (१२ महिना) मा जम्मा हुने अनुमानित रकम:',
           addBtn: 'थप्नुहोस्',
           backBtn: 'पछाडि',
           launchTijoriBtn: 'मेरो तिजोरी ड्यासबोर्ड खोल्नुहोस्',
@@ -995,6 +991,18 @@
           donutChartTitle: 'तिजोरी शीर्षक विभाजन',
           donutChartSub: 'सबै शीर्षकहरूमा जम्मा भएको कुल रकम',
           allTimeBadge: 'कुल जम्मा',
+          trajectoryHeading: '१ वर्ष र फिर्ता मितिसम्मको बचत वृद्धि रेखा (Trajectory)',
+          trajectoryLiveBadge: 'अनुमानित वृद्धि',
+          trajectorySub: '१२ महिनामा जम्मा हुने कुल रकम र प्रत्येक शीर्षकको फिर्ता मितिसम्म पुग्ने अनुमानित पूँजी।',
+          yearlyCollectedSumLabel: '१ वर्षमा जम्मा हुने कुल रकम (१२ महिना)',
+          catModalSub: 'मासिक बचत रकम, फिर्ता मिति तोक्नुहोस् र १ वर्षको वृद्धि हेर्नुहोस्',
+          catNameLabel: 'शीर्षकको नाम',
+          catMonthlyAmtLabel: 'मासिक निश्चित रकम (रू)',
+          catAnnualRateLabel: 'वार्षिक प्रतिफल दर (% प.आ.)',
+          returnDateHeading: 'बचत फिर्ता / परिपक्व मिति (वि.सं.)',
+          modalTrajectoryTitle: 'बचत संकलन वृद्धि पूर्वानुमान',
+          withinOneYearLabel: '१ वर्ष भित्र जम्मा हुने रकम',
+          atReturnDateLabel: 'फिर्ता मितिसम्म कुल रकम',
           ledgerHeading: 'बचत विवरण तथा इतिहास',
           ledgerSub: 'मासिक निश्चित बचत र थप बचतहरूको पूरा अभिलेख',
           backupBtn: 'ब्याकअप',
@@ -1023,16 +1031,17 @@
         }
       };
 
-      const STORAGE_KEY = 'tijori_bs_savings_app_v1';
+      const STORAGE_KEY = 'tijori_bs_savings_app_v2';
+      const SESSION_KEY = 'tijori_bs_session_user_v2';
 
-      // 3. DEFAULT SEED & INITIAL STATE
+      // 3. DEFAULT SEED & INITIAL STATE (WITH RETURN DATES & ANNUAL RATES)
       function getDefaultCategories() {
         return [
-          { id: 'cat_emergency', name: 'Emergency Fund', target: 15000, icon: 'fa-shield-halved', color: '#E11D48' },
-          { id: 'cat_sip', name: 'SIP / Mutual Funds', target: 10000, icon: 'fa-chart-line', color: '#059669' },
-          { id: 'cat_fd', name: 'Fixed Deposit / Bank', target: 15000, icon: 'fa-building-columns', color: '#0284C7' },
-          { id: 'cat_gold', name: 'Gold / Silver', target: 6000, icon: 'fa-coins', color: '#D97706' },
-          { id: 'cat_travel', name: 'Travel & Leisure', target: 4000, icon: 'fa-plane-departure', color: '#7C3AED' }
+          { id: 'cat_emergency', name: 'Emergency Fund', target: 15000, returnMonth: 'Mangsir', returnYear: 2084, annualRate: 6.5, icon: 'fa-shield-halved', color: '#E11D48' },
+          { id: 'cat_sip', name: 'SIP / Mutual Funds', target: 10000, returnMonth: 'Mangsir', returnYear: 2088, annualRate: 12.0, icon: 'fa-chart-line', color: '#059669' },
+          { id: 'cat_fd', name: 'Fixed Deposit / Bank', target: 15000, returnMonth: 'Mangsir', returnYear: 2085, annualRate: 8.5, icon: 'fa-building-columns', color: '#0284C7' },
+          { id: 'cat_gold', name: 'Gold / Silver', target: 6000, returnMonth: 'Ashwin', returnYear: 2085, annualRate: 10.0, icon: 'fa-coins', color: '#D97706' },
+          { id: 'cat_travel', name: 'Travel & Leisure', target: 4000, returnMonth: 'Baisakh', returnYear: 2084, annualRate: 4.0, icon: 'fa-plane-departure', color: '#7C3AED' }
         ];
       }
 
@@ -1069,14 +1078,14 @@
       function createFreshState() {
         return {
           lang: 'en',
-          user: null, // { name, contact, onboarded: true }
+          user: null, // { name, contact, provider: 'google'|'email', rememberMe: true, onboarded: true }
           simulatedMonth: 'Mangsir',
           simulatedDay: 3,
           totalMonthlyGoal: 50000,
           categories: getDefaultCategories(),
           transactions: [],
           reminderSchedule: {
-            mode: 'DAILY_NOON', // 'DAILY_NOON' | 'SNOOZED_6H' | 'SNOOZED_TOMORROW'
+            mode: 'DAILY_NOON',
             nextTriggerTimestamp: null,
             label: ''
           }
@@ -1087,14 +1096,26 @@
       let draftOnboardingCategories = [];
       let monthlyTrendChartInstance = null;
       let categoryDonutChartInstance = null;
+      let yearlyTrajectoryChartInstance = null;
+      let categoryModalTrajectoryChartInstance = null;
 
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
+          const sessionUserRaw = sessionStorage.getItem(SESSION_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && typeof parsed === 'object') {
-              return { ...createFreshState(), ...parsed };
+              const merged = { ...createFreshState(), ...parsed };
+              // If user previously chose NOT to be remembered, check sessionStorage for active session
+              if (merged.user && merged.user.rememberMe === false) {
+                if (sessionUserRaw) {
+                  merged.user = JSON.parse(sessionUserRaw);
+                } else {
+                  merged.user.onboarded = false;
+                }
+              }
+              return merged;
             }
           }
         } catch (e) {
@@ -1105,27 +1126,63 @@
 
       function saveState() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          const stateToPersist = JSON.parse(JSON.stringify(appState));
+          if (stateToPersist.user && stateToPersist.user.rememberMe === false) {
+            // Keep active auth in sessionStorage, do not persist onboarded flag across browser restarts
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify(stateToPersist.user));
+            stateToPersist.user.onboarded = false;
+          } else if (stateToPersist.user) {
+            sessionStorage.removeItem(SESSION_KEY);
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToPersist));
         } catch (e) {
           console.error('Error saving Tijori state:', e);
         }
       }
 
-      // 4. FORMATTING & TRANSLATION HELPERS
+      // 4. TRAJECTORY & RETURN DATE CALCULATION HELPERS
+      function getMonthMeta(monthEn) {
+        return NEPALI_MONTHS.find(m => m.en === monthEn) || NEPALI_MONTHS[7];
+      }
+
+      function calculateMonthsBetweenBS(startMonthEn, startYear, endMonthEn, endYear) {
+        const sIdx = getMonthMeta(startMonthEn).index;
+        const eIdx = getMonthMeta(endMonthEn).index;
+        const diff = (Number(endYear) - Number(startYear)) * 12 + (eIdx - sIdx);
+        return Math.max(1, diff);
+      }
+
+      function computeCorpusTrajectory(monthlyContribution, monthsCount, annualRatePct = 0, existingPrincipal = 0) {
+        const monthlyRate = (Number(annualRatePct) || 0) / 100 / 12;
+        const series = [];
+        let balance = Number(existingPrincipal) || 0;
+        let principalOnly = Number(existingPrincipal) || 0;
+
+        for (let m = 1; m <= monthsCount; m++) {
+          balance = (balance + Number(monthlyContribution)) * (1 + monthlyRate);
+          principalOnly += Number(monthlyContribution);
+          series.push({
+            monthStep: m,
+            balance: Math.round(balance),
+            principal: Math.round(principalOnly)
+          });
+        }
+        return {
+          finalBalance: Math.round(balance),
+          totalPrincipal: Math.round(principalOnly),
+          series
+        };
+      }
+
       function formatNPR(amount) {
         const num = Math.round(Number(amount) || 0);
         return 'रू ' + num.toLocaleString('en-IN');
-      }
-
-      function getMonthMeta(monthEn) {
-        return NEPALI_MONTHS.find(m => m.en === monthEn) || NEPALI_MONTHS[7];
       }
 
       function applyLanguage(lang) {
         appState.lang = lang;
         saveState();
 
-        // Update toggle pill active styles
         document.querySelectorAll('.lang-btn').forEach(btn => {
           const isActive = btn.dataset.setLang === lang;
           if (isActive) {
@@ -1137,7 +1194,6 @@
           }
         });
 
-        // Translate static [data-i18n] nodes
         const dict = I18N[lang] || I18N.en;
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const key = el.dataset.i18n;
@@ -1189,7 +1245,223 @@
         };
       }
 
-      // 5. SIGN-UP & ONBOARDING FLOW LOGIC
+      // 5. SIGN-UP, SIGN IN WITH GOOGLE & REMEMBER ME FLOW
+      const rememberCheckbox = document.getElementById('rememberMeCheckbox');
+      if (rememberCheckbox) {
+        rememberCheckbox.addEventListener('change', () => {
+          const hint = document.getElementById('rememberMeHint');
+          if (hint) {
+            hint.textContent = rememberCheckbox.checked
+              ? (appState.lang === 'ne' ? 'लग-इन रहिरहनेछ' : 'Stays signed in')
+              : (appState.lang === 'ne' ? 'यो सेसन मात्र' : 'Session only');
+          }
+        });
+      }
+
+      function populateOnboardingReturnSelectors() {
+        const mSel = document.getElementById('newOnboardingCatReturnMonth');
+        const ySel = document.getElementById('newOnboardingCatReturnYear');
+        if (!mSel || !ySel) return;
+        mSel.innerHTML = '';
+        ySel.innerHTML = '';
+        NEPALI_MONTHS.forEach(m => mSel.appendChild(new Option(m.en, m.en)));
+        BS_YEARS_LIST.forEach(y => ySel.appendChild(new Option(y, y)));
+        mSel.value = appState.simulatedMonth;
+        ySel.value = BS_YEAR + 1;
+      }
+
+      function proceedToOnboardingStep2(userObj) {
+        appState.user = { ...userObj, onboarded: false };
+        saveState();
+
+        document.getElementById('signupStepCard').classList.add('hidden');
+        document.getElementById('onboardingPlanCard').classList.remove('hidden');
+
+        document.getElementById('stepBadge1').className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blush-200 text-blush-700';
+        document.getElementById('stepBadge2').className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blush-600 text-white shadow-sm';
+
+        document.getElementById('onboardingTotalGoalInput').value = appState.totalMonthlyGoal || 50000;
+        populateOnboardingReturnSelectors();
+        renderOnboardingCategories();
+      }
+
+      // Google Sign-In Button -> Opens Google Account Chooser Modal
+      document.getElementById('googleSignInBtn').addEventListener('click', () => {
+        const modal = document.getElementById('googlePickerModal');
+        document.getElementById('googleRememberMeCheckbox').checked = document.getElementById('rememberMeCheckbox').checked;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => document.getElementById('googleAccountNameInput').focus(), 50);
+      });
+
+      document.getElementById('googleQuickAccountForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('googleAccountNameInput').value.trim();
+        const email = document.getElementById('googleAccountEmailInput').value.trim();
+        const rememberMe = document.getElementById('googleRememberMeCheckbox').checked;
+        if (!name || !email) return;
+
+        closeModal('googlePickerModal');
+        proceedToOnboardingStep2({
+          name,
+          contact: email,
+          provider: 'google',
+          rememberMe
+        });
+        showToast(appState.lang === 'ne' ? `Google मार्फत स्वागत छ, ${name}!` : `Signed in with Google as ${name}`);
+      });
+
+      // Standard Email Sign-Up
+      document.getElementById('signupForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('signupName').value.trim();
+        const contact = document.getElementById('signupContact').value.trim();
+        const rememberMe = document.getElementById('rememberMeCheckbox').checked;
+        if (!name || !contact) return;
+
+        proceedToOnboardingStep2({
+          name,
+          contact,
+          provider: 'email',
+          rememberMe
+        });
+      });
+
+      document.getElementById('backToSignupBtn').addEventListener('click', () => {
+        document.getElementById('onboardingPlanCard').classList.add('hidden');
+        document.getElementById('signupStepCard').classList.remove('hidden');
+        document.getElementById('stepBadge1').className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blush-600 text-white shadow-sm';
+        document.getElementById('stepBadge2').className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-500 border border-blush-300';
+      });
+
+      // Demo Account Quick Launch
+      document.getElementById('tryDemoBtn').addEventListener('click', () => {
+        appState.user = { name: 'Pratigya (Demo)', contact: 'pratigya@tijori.np', provider: 'google', rememberMe: true, onboarded: true };
+        appState.categories = getDefaultCategories();
+        appState.totalMonthlyGoal = 50000;
+        appState.transactions = getDemoTransactions();
+        appState.simulatedMonth = 'Mangsir';
+        appState.simulatedDay = 3;
+        saveState();
+        initViewRouter();
+        showToast(appState.lang === 'ne' ? 'तिजोरी डेमो खाता खुल्यो!' : 'Welcome to your Tijori Demo Account!');
+      });
+
+      function renderOnboardingCategories() {
+        const list = document.getElementById('onboardingCategoriesList');
+        list.innerHTML = '';
+
+        draftOnboardingCategories.forEach((cat, idx) => {
+          const row = document.createElement('div');
+          row.className = 'flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 p-2.5 rounded-2xl bg-blush-50/80 border border-blush-200';
+          const retLabel = `${cat.returnMonth || 'Mangsir'} ${cat.returnYear || (BS_YEAR + 1)}`;
+          row.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <div class="w-8 h-8 rounded-xl flex items-center justify-center text-white text-xs shrink-0" style="background-color: ${cat.color}">
+                <i class="fa-solid ${cat.icon}"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <input type="text" data-onb-name="${idx}" value="${cat.name}"
+                  class="bg-transparent text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:underline w-full truncate" />
+                <div class="text-[10px] font-semibold text-blush-700">
+                  <i class="fa-regular fa-calendar-check mr-1"></i>Returns: ${retLabel}
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="font-nepali text-xs font-bold text-blush-700">रू</span>
+              <input type="number" min="0" step="any" data-onb-target="${idx}" value="${cat.target}"
+                class="w-24 px-2.5 py-1.5 rounded-xl bg-white border border-blush-300 text-right text-xs sm:text-sm font-extrabold text-slate-900 focus:outline-none focus:border-blush-500" />
+              <button type="button" data-onb-del="${idx}" class="p-1.5 text-slate-400 hover:text-rose-600">
+                <i class="fa-solid fa-xmark text-xs"></i>
+              </button>
+            </div>
+          `;
+          list.appendChild(row);
+        });
+
+        list.querySelectorAll('[data-onb-name]').forEach(inp => {
+          inp.addEventListener('input', (e) => {
+            draftOnboardingCategories[Number(e.target.dataset.onbName)].name = e.target.value;
+          });
+        });
+
+        list.querySelectorAll('[data-onb-target]').forEach(inp => {
+          inp.addEventListener('input', (e) => {
+            draftOnboardingCategories[Number(e.target.dataset.onbTarget)].target = Math.max(0, Number(e.target.value) || 0);
+            updateOnboardingAllocationSummary();
+          });
+        });
+
+        list.querySelectorAll('[data-onb-del]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            if (draftOnboardingCategories.length <= 1) return;
+            const idx = Number(e.currentTarget.dataset.onbDel);
+            draftOnboardingCategories.splice(idx, 1);
+            renderOnboardingCategories();
+          });
+        });
+
+        updateOnboardingAllocationSummary();
+      }
+
+      function updateOnboardingAllocationSummary() {
+        const totalGoal = Math.max(0, Number(document.getElementById('onboardingTotalGoalInput').value) || 0);
+        const allocated = draftOnboardingCategories.reduce((s, c) => s + (Number(c.target) || 0), 0);
+        const el = document.getElementById('onboardingAllocationSummary');
+        el.textContent = appState.lang === 'ne'
+          ? `बाँडफाँड: ${formatNPR(allocated)} / ${formatNPR(totalGoal)}`
+          : `Allocated: ${formatNPR(allocated)} / ${formatNPR(totalGoal)}`;
+
+        const oneYearEl = document.getElementById('onboardingOneYearTrajectory');
+        if (oneYearEl) {
+          const yearSum = allocated * 12;
+          oneYearEl.textContent = appState.lang === 'ne'
+            ? `${formatNPR(yearSum)} / वर्ष`
+            : `${formatNPR(yearSum)} / year`;
+        }
+      }
+
+      document.getElementById('onboardingTotalGoalInput').addEventListener('input', updateOnboardingAllocationSummary);
+
+      document.getElementById('addOnboardingCatBtn').addEventListener('click', () => {
+        const nameInp = document.getElementById('newOnboardingCatName');
+        const amtInp = document.getElementById('newOnboardingCatAmt');
+        const retMonth = document.getElementById('newOnboardingCatReturnMonth').value || 'Mangsir';
+        const retYear = Number(document.getElementById('newOnboardingCatReturnYear').value) || (BS_YEAR + 1);
+        const name = nameInp.value.trim();
+        const amt = Math.max(0, Number(amtInp.value) || 0);
+        if (!name) return;
+
+        const palette = ['#E11D48', '#059669', '#0284C7', '#D97706', '#7C3AED', '#0D9488'];
+        draftOnboardingCategories.push({
+          id: 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          name,
+          target: amt,
+          returnMonth: retMonth,
+          returnYear: retYear,
+          annualRate: 8.0,
+          icon: 'fa-piggy-bank',
+          color: palette[draftOnboardingCategories.length % palette.length]
+        });
+        nameInp.value = '';
+        amtInp.value = '';
+        renderOnboardingCategories();
+      });
+
+      document.getElementById('finishOnboardingBtn').addEventListener('click', () => {
+        const totalGoal = Math.max(100, Number(document.getElementById('onboardingTotalGoalInput').value) || 50000);
+        appState.totalMonthlyGoal = totalGoal;
+        appState.categories = draftOnboardingCategories.filter(c => c.name.trim() !== '');
+        if (appState.categories.length === 0) {
+          appState.categories = getDefaultCategories();
+        }
+        appState.user.onboarded = true;
+        saveState();
+        initViewRouter();
+        showToast(appState.lang === 'ne' ? 'तपाईंको तिजोरी तयार भयो!' : 'Your Tijori savings plan is ready!');
+      });
+
       function initViewRouter() {
         const authView = document.getElementById('authOnboardingView');
         const dashView = document.getElementById('mainDashboardView');
@@ -1208,6 +1480,7 @@
           authView.classList.remove('hidden');
           authView.classList.add('flex');
           draftOnboardingCategories = JSON.parse(JSON.stringify(appState.categories || getDefaultCategories()));
+          populateOnboardingReturnSelectors();
           renderOnboardingCategories();
         }
       }
@@ -1742,6 +2015,12 @@
 
           const card = document.createElement('div');
           card.className = 'rounded-2xl border border-blush-200 bg-blush-50/40 hover:bg-white p-4 transition-all duration-200 hover:shadow-md hover:shadow-blush-200/30 flex flex-col justify-between';
+
+          const retMonth = cat.returnMonth || 'Mangsir';
+          const retYear = cat.returnYear || (BS_YEAR + 1);
+          const monthsLeft = calculateMonthsBetweenBS(appState.simulatedMonth, BS_YEAR, retMonth, retYear);
+          const oneYearProj = computeCorpusTrajectory(cat.target, 12, cat.annualRate || 0, 0).finalBalance;
+
           card.innerHTML = `
             <div>
               <div class="flex items-start justify-between gap-2">
@@ -1756,7 +2035,7 @@
                 </div>
 
                 <div class="flex items-center gap-1">
-                  <button type="button" data-edit-cat="${cat.id}" title="Edit Category"
+                  <button type="button" data-edit-cat="${cat.id}" title="Edit Category & Return Date"
                     class="p-1.5 rounded-lg text-slate-400 hover:text-blush-600 hover:bg-blush-100 transition">
                     <i class="fa-solid fa-pen text-xs"></i>
                   </button>
@@ -1767,7 +2046,18 @@
                 </div>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-blush-200/70 flex items-baseline justify-between">
+              <!-- Return Date & 1-Year Projection Strip -->
+              <div class="mt-3 px-3 py-2 rounded-xl bg-white border border-blush-200/80 flex items-center justify-between text-[11px]">
+                <span class="text-slate-600 font-semibold">
+                  <i class="fa-regular fa-calendar-check text-blush-600 mr-1"></i>
+                  ${isNe ? 'फिर्ता:' : 'Returns:'} <strong class="text-slate-900">${retMonth} ${retYear}</strong> (${monthsLeft}m)
+                </span>
+                <span class="font-bold text-blush-700" title="Projected 1-year collection">
+                  1Y: ${formatNPR(oneYearProj)}
+                </span>
+              </div>
+
+              <div class="mt-3 pt-2.5 border-t border-blush-200/70 flex items-baseline justify-between">
                 <span class="text-xs font-medium text-slate-500">${isNe ? 'जम्मा मौज्दात' : 'Total Saved'}</span>
                 <span class="font-display text-lg font-extrabold text-slate-900">${formatNPR(allTimeCatTotal)}</span>
               </div>
@@ -1925,92 +2215,118 @@
             }
           }
         });
+
+        renderYearlyTrajectorySection();
       }
 
-      function renderLedger() {
-        const tbody = document.getElementById('ledgerTableBody');
-        const emptyState = document.getElementById('emptyLedgerState');
-        const filterMonth = document.getElementById('filterMonthSelect').value;
-        const filterCat = document.getElementById('filterCategorySelect').value;
+      function renderYearlyTrajectorySection() {
+        const canvas = document.getElementById('yearlyTrajectoryChart');
+        const milestonesList = document.getElementById('maturityMilestonesList');
+        const totalCorpusEl = document.getElementById('dashboardOneYearTotalCorpus');
+        if (!canvas || !milestonesList) return;
 
-        const categoryMap = new Map(appState.categories.map(c => [c.id, c]));
-        const monthOrder = new Map(NEPALI_MONTHS.map(m => [m.en, m.index]));
+        const isNe = appState.lang === 'ne';
+        const monthLabels = NEPALI_MONTHS.map(m => isNe ? m.np : m.en);
+        const monthlyTotalFixed = appState.categories.reduce((s, c) => s + (Number(c.target) || 0), 0);
 
-        const filtered = appState.transactions
-          .filter(tx => (filterMonth === 'ALL' || tx.month === filterMonth))
-          .filter(tx => (filterCat === 'ALL' || tx.categoryId === filterCat))
-          .sort((a, b) => {
-            const mDiff = (monthOrder.get(b.month) ?? 0) - (monthOrder.get(a.month) ?? 0);
-            if (mDiff !== 0) return mDiff;
-            return Number(b.day) - Number(a.day);
-          });
-
-        tbody.innerHTML = '';
-
-        if (filtered.length === 0) {
-          emptyState.classList.remove('hidden');
-          return;
+        // Compute 12-month cumulative principal and estimated return-adjusted trajectory
+        const cumulativePrincipal = [];
+        const cumulativeWithReturn = [];
+        for (let m = 1; m <= 12; m++) {
+          cumulativePrincipal.push(monthlyTotalFixed * m);
+          const stepSum = appState.categories.reduce((sum, cat) => {
+            return sum + computeCorpusTrajectory(cat.target, m, cat.annualRate || 0, 0).finalBalance;
+          }, 0);
+          cumulativeWithReturn.push(stepSum);
         }
-        emptyState.classList.add('hidden');
 
-        filtered.forEach(tx => {
-          const cat = categoryMap.get(tx.categoryId) || { name: 'General Tijori', color: '#E11D48' };
-          const monthMeta = getMonthMeta(tx.month);
-          const isPayDay = tx.type === 'PAYDAY';
+        if (totalCorpusEl) {
+          totalCorpusEl.textContent = formatNPR(cumulativeWithReturn[11] || 0);
+        }
 
-          const tr = document.createElement('tr');
-          tr.className = 'hover:bg-blush-50/70 transition';
-          tr.innerHTML = `
-            <td class="py-3.5 px-3 whitespace-nowrap">
-              <div class="font-bold text-slate-900">${tx.month} ${tx.day}, ${tx.year || BS_YEAR}</div>
-              <div class="text-[11px] font-nepali text-slate-400">${monthMeta.np} ${tx.day}</div>
-            </td>
-            <td class="py-3.5 px-3 whitespace-nowrap">
-              <span class="inline-flex items-center gap-2 font-semibold text-slate-800">
-                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${cat.color}"></span>
-                ${cat.name}
-              </span>
-            </td>
-            <td class="py-3.5 px-3 whitespace-nowrap">
-              ${isPayDay
-                ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blush-200 text-blush-700">
-                     <i class="fa-solid fa-calendar-check text-[10px]"></i> Monthly Fixed
-                   </span>`
-                : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">
-                     <i class="fa-solid fa-plus text-[10px]"></i> Additional
-                   </span>`
+        if (yearlyTrajectoryChartInstance) yearlyTrajectoryChartInstance.destroy();
+        yearlyTrajectoryChartInstance = new Chart(canvas, {
+          type: 'line',
+          data: {
+            labels: monthLabels,
+            datasets: [
+              {
+                label: isNe ? 'अनुमानित कुल मूल्य (प्रतिफल सहित)' : 'Projected Value (With Est. Return)',
+                data: cumulativeWithReturn,
+                borderColor: '#E11D48',
+                backgroundColor: 'rgba(255, 221, 221, 0.55)',
+                fill: true,
+                tension: 0.35,
+                borderWidth: 3,
+                pointRadius: 3
+              },
+              {
+                label: isNe ? 'जम्मा हुने मूल बचत (Principal)' : 'Cumulative Principal Saved',
+                data: cumulativePrincipal,
+                borderColor: '#64748B',
+                borderDash: [5, 5],
+                fill: false,
+                tension: 0.25,
+                borderWidth: 2,
+                pointRadius: 2
               }
-            </td>
-            <td class="py-3.5 px-3 text-slate-600 text-xs sm:text-sm max-w-xs truncate" title="${tx.note || ''}">
-              ${tx.note || '<span class="text-slate-400 italic">—</span>'}
-            </td>
-            <td class="py-3.5 px-3 whitespace-nowrap text-right font-extrabold text-slate-900">
-              ${formatNPR(tx.amount)}
-            </td>
-            <td class="py-3.5 px-3 whitespace-nowrap text-right">
-              <button type="button" data-delete-tx="${tx.id}" title="Delete Entry"
-                class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
-                <i class="fa-solid fa-trash-can text-xs"></i>
-              </button>
-            </td>
-          `;
-          tbody.appendChild(tr);
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { usePointStyle: true, boxWidth: 8, font: { family: 'Inter', size: 11 } }
+              },
+              tooltip: {
+                callbacks: { label: ctx => `${ctx.dataset.label}: ${formatNPR(ctx.parsed.y)}` }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 11 } } },
+              y: {
+                beginAtZero: true,
+                grid: { color: '#FFF0F0' },
+                ticks: {
+                  font: { family: 'Inter', size: 11 },
+                  callback: val => 'रू ' + (val >= 100000 ? (val / 100000).toFixed(1) + 'L' : (val >= 1000 ? (val / 1000) + 'k' : val))
+                }
+              }
+            }
+          }
         });
 
-        tbody.querySelectorAll('[data-delete-tx]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const txId = btn.dataset.deleteTx;
-            openConfirmDialog({
-              title: 'Delete Savings Entry?',
-              message: 'This will remove the record from your Tijori ledger.',
-              onConfirm: () => {
-                appState.transactions = appState.transactions.filter(t => t.id !== txId);
-                saveState();
-                refreshDashboard();
-                showToast('Entry deleted');
-              }
-            });
-          });
+        // Render Return Date Milestone Cards
+        milestonesList.innerHTML = '';
+        appState.categories.forEach(cat => {
+          const retMonth = cat.returnMonth || 'Mangsir';
+          const retYear = cat.returnYear || (BS_YEAR + 1);
+          const monthsUntil = calculateMonthsBetweenBS(appState.simulatedMonth, BS_YEAR, retMonth, retYear);
+          const currentSaved = appState.transactions
+            .filter(tx => tx.categoryId === cat.id)
+            .reduce((s, tx) => s + Number(tx.amount), 0);
+          const maturityProj = computeCorpusTrajectory(cat.target, monthsUntil, cat.annualRate || 0, currentSaved);
+
+          const item = document.createElement('div');
+          item.className = 'p-3 rounded-2xl bg-blush-50/80 border border-blush-200 flex items-center justify-between gap-2';
+          item.innerHTML = `
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${cat.color}"></span>
+                <span class="text-xs font-extrabold text-slate-900 truncate">${cat.name}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-0.5">
+                ${isNe ? 'फिर्ता मिति:' : 'Return Date:'} <strong class="text-slate-800">${retMonth} ${retYear}</strong> (${monthsUntil} mo)
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xs font-extrabold text-blush-700">${formatNPR(maturityProj.finalBalance)}</div>
+              <div class="text-[10px] text-slate-500">${isNe ? 'अनुमानित फिर्ता' : 'Est. at return'}</div>
+            </div>
+          `;
+          milestonesList.appendChild(item);
         });
       }
 
@@ -2036,127 +2352,112 @@
               <div class="truncate">
                 <div class="text-sm font-bold text-slate-900 truncate">${cat.name}</div>
                 <div class="text-[11px] text-slate-500">Fixed plan: ${formatNPR(cat.target)}</div>
-              </div>
-            </div>
-            <div class="relative w-36 shrink-0">
-              <span class="absolute left-3 top-1/2 -translate-y-1/2 font-nepali font-bold text-blush-600 text-sm">रू</span>
-              <input type="number" min="0" step="any" data-payday-cat-id="${cat.id}" data-default-target="${cat.target}"
-                value="${cat.target}"
-                class="payday-amt-input w-full pl-8 pr-3 py-2 rounded-xl border border-blush-300 bg-white text-right text-sm font-extrabold text-slate-900 focus:outline-none focus:border-blush-500" />
-            </div>
-          `;
-          container.appendChild(row);
-        });
-
-        const updateModalTotal = () => {
-          let total = 0;
-          container.querySelectorAll('.payday-amt-input').forEach(inp => {
-            total += Math.max(0, Number(inp.value) || 0);
-          });
-          document.getElementById('payDayModalTotal').textContent = formatNPR(total);
-        };
-
-        container.querySelectorAll('.payday-amt-input').forEach(inp => {
-          inp.addEventListener('input', updateModalTotal);
-        });
-
-        document.getElementById('fillDefaultTargetsBtn').onclick = () => {
-          container.querySelectorAll('.payday-amt-input').forEach(inp => {
-            inp.value = inp.dataset.defaultTarget;
-          });
-          updateModalTotal();
-        };
-
-        updateModalTotal();
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+      function populateCategoryReturnSelectors() {
+        const mSel = document.getElementById('categoryReturnMonthInput');
+        const ySel = document.getElementById('categoryReturnYearInput');
+        if (!mSel || !ySel) return;
+        mSel.innerHTML = '';
+        ySel.innerHTML = '';
+        NEPALI_MONTHS.forEach(m => mSel.appendChild(new Option(`${m.en} (${m.np})`, m.en)));
+        BS_YEARS_LIST.forEach(y => ySel.appendChild(new Option(`${y} BS`, y)));
       }
 
-      document.getElementById('payDaySeparationForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const note = document.getElementById('payDayNoteInput').value.trim() || `${appState.simulatedMonth} monthly savings`;
-        const inputs = document.querySelectorAll('#payDayCategoryInputs .payday-amt-input');
-        let totalAdded = 0;
+      function updateCategoryModalTrajectoryPreview() {
+        const monthlyAmt = Math.max(0, Number(document.getElementById('categoryTargetInput').value) || 0);
+        const annualRate = Math.max(0, Number(document.getElementById('categoryRateInput').value) || 0);
+        const retMonth = document.getElementById('categoryReturnMonthInput').value || 'Mangsir';
+        const retYear = Number(document.getElementById('categoryReturnYearInput').value) || (BS_YEAR + 1);
+        const editId = document.getElementById('editCategoryId').value;
 
-        inputs.forEach(inp => {
-          const val = Number(inp.value) || 0;
-          if (val > 0) {
-            appState.transactions.push({
-              id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-              month: appState.simulatedMonth,
-              day: appState.simulatedDay,
-              year: BS_YEAR,
-              categoryId: inp.dataset.paydayCatId,
-              amount: val,
-              type: 'PAYDAY',
-              note
-            });
-            totalAdded += val;
+        const existingSaved = editId
+          ? appState.transactions.filter(t => t.categoryId === editId).reduce((s, t) => s + Number(t.amount), 0)
+          : 0;
+
+        const monthsUntilReturn = calculateMonthsBetweenBS(appState.simulatedMonth, BS_YEAR, retMonth, retYear);
+        const oneYearProj = computeCorpusTrajectory(monthlyAmt, 12, annualRate, existingSaved);
+        const maturityProj = computeCorpusTrajectory(monthlyAmt, monthsUntilReturn, annualRate, existingSaved);
+
+        document.getElementById('catReturnCountdownBadge').textContent = `In ${monthsUntilReturn} month${monthsUntilReturn === 1 ? '' : 's'}`;
+        document.getElementById('modalTrajectoryReturnLabel').textContent = `Until ${retMonth} ${retYear}`;
+        document.getElementById('modalOneYearSum').textContent = formatNPR(monthlyAmt * 12);
+        document.getElementById('modalOneYearWithReturn').textContent = `With ${annualRate}% return: ${formatNPR(oneYearProj.finalBalance)}`;
+        document.getElementById('modalMaturitySum').textContent = formatNPR(maturityProj.finalBalance);
+        document.getElementById('modalMaturityMonthsText').textContent = `${monthsUntilReturn} monthly deposits`;
+
+        const chartCanvas = document.getElementById('categoryModalTrajectoryChart');
+        if (!chartCanvas) return;
+
+        // Plot 12-month trajectory inside the modal
+        const labels = [];
+        const values = [];
+        const startIdx = getMonthMeta(appState.simulatedMonth).index;
+        for (let i = 0; i < 12; i++) {
+          const mObj = NEPALI_MONTHS[(startIdx + i) % 12];
+          labels.push(mObj.en.slice(0, 3));
+          values.push(oneYearProj.series[i].balance);
+        }
+
+        if (categoryModalTrajectoryChartInstance) categoryModalTrajectoryChartInstance.destroy();
+        categoryModalTrajectoryChartInstance = new Chart(chartCanvas, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [{
+              data: values,
+              borderColor: '#E11D48',
+              backgroundColor: 'rgba(255, 221, 221, 0.7)',
+              fill: true,
+              tension: 0.35,
+              borderWidth: 2,
+              pointRadius: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: ctx => formatNPR(ctx.parsed.y) } }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 9 } } },
+              y: {
+                display: true,
+                grid: { color: '#FFF0F0' },
+                ticks: {
+                  font: { size: 9 },
+                  maxTicksLimit: 3,
+                  callback: v => 'रू ' + (v >= 1000 ? Math.round(v / 1000) + 'k' : v)
+                }
+              }
+            }
           }
         });
-
-        if (totalAdded <= 0) {
-          showToast('Please enter a positive savings amount.');
-          return;
-        }
-
-        // Clear any snooze state once separated
-        appState.reminderSchedule = { mode: 'DAILY_NOON', nextTriggerTimestamp: null };
-        saveState();
-        updateReminderStatusUI();
-        closeModal('noonReminderModal');
-        refreshDashboard();
-        showToast(appState.lang === 'ne'
-          ? `${formatNPR(totalAdded)} तिजोरीमा सुरक्षित गरियो!`
-          : `Separated ${formatNPR(totalAdded)} into your Tijori!`);
-      });
-
-      function openAdditionalSavingsModal(preselectedCatId = null) {
-        const modal = document.getElementById('additionalSavingsModal');
-        document.getElementById('addSavingMonth').value = appState.simulatedMonth;
-        document.getElementById('addSavingDay').value = appState.simulatedDay;
-        if (preselectedCatId) {
-          document.getElementById('addSavingCategory').value = preselectedCatId;
-        }
-        document.getElementById('addSavingAmount').value = '';
-        document.getElementById('addSavingNote').value = '';
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        setTimeout(() => document.getElementById('addSavingAmount').focus(), 50);
       }
 
-      document.querySelectorAll('.quick-amt-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-          const amtInput = document.getElementById('addSavingAmount');
-          amtInput.value = (Number(amtInput.value) || 0) + Number(chip.dataset.amt);
+      document.querySelectorAll('.return-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const addMonths = Number(btn.dataset.months) || 12;
+          const startIdx = getMonthMeta(appState.simulatedMonth).index;
+          const totalMonths = startIdx + addMonths;
+          const targetYear = BS_YEAR + Math.floor(totalMonths / 12);
+          const targetMonthObj = NEPALI_MONTHS[totalMonths % 12];
+          const ySel = document.getElementById('categoryReturnYearInput');
+          if (!Array.from(ySel.options).some(o => Number(o.value) === targetYear)) {
+            ySel.appendChild(new Option(`${targetYear} BS`, targetYear));
+          }
+          document.getElementById('categoryReturnMonthInput').value = targetMonthObj.en;
+          ySel.value = targetYear;
+          updateCategoryModalTrajectoryPreview();
         });
       });
 
-      document.getElementById('additionalSavingsForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const month = document.getElementById('addSavingMonth').value;
-        const day = Math.max(1, Math.min(32, Number(document.getElementById('addSavingDay').value) || 15));
-        const categoryId = document.getElementById('addSavingCategory').value;
-        const amount = Number(document.getElementById('addSavingAmount').value) || 0;
-        const note = document.getElementById('addSavingNote').value.trim() || 'Additional Tijori top-up';
-
-        if (amount <= 0) return;
-
-        appState.transactions.push({
-          id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-          month,
-          day,
-          year: BS_YEAR,
-          categoryId,
-          amount,
-          type: 'ADDITIONAL',
-          note
-        });
-
-        saveState();
-        closeModal('additionalSavingsModal');
-        refreshDashboard();
-        showToast(`Added ${formatNPR(amount)} to Tijori!`);
+      ['categoryTargetInput', 'categoryRateInput', 'categoryReturnMonthInput', 'categoryReturnYearInput'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', updateCategoryModalTrajectoryPreview);
+          el.addEventListener('change', updateCategoryModalTrajectoryPreview);
+        }
       });
 
       function openCategoryModal(categoryId = null) {
@@ -2165,29 +2466,41 @@
         const idInput = document.getElementById('editCategoryId');
         const nameInput = document.getElementById('categoryNameInput');
         const targetInput = document.getElementById('categoryTargetInput');
+        const rateInput = document.getElementById('categoryRateInput');
+        const retMonthInput = document.getElementById('categoryReturnMonthInput');
+        const retYearInput = document.getElementById('categoryReturnYearInput');
         const iconInput = document.getElementById('categoryIconInput');
         const colorInput = document.getElementById('categoryColorInput');
+
+        populateCategoryReturnSelectors();
 
         if (categoryId) {
           const cat = appState.categories.find(c => c.id === categoryId);
           if (!cat) return;
-          titleEl.textContent = 'Edit Fixed Category';
+          titleEl.textContent = appState.lang === 'ne' ? 'निश्चित शीर्षक र फिर्ता मिति सम्पादन' : 'Edit Fixed Category & Return Date';
           idInput.value = cat.id;
           nameInput.value = cat.name;
           targetInput.value = cat.target;
+          rateInput.value = cat.annualRate ?? 8;
+          retMonthInput.value = cat.returnMonth || 'Mangsir';
+          retYearInput.value = cat.returnYear || (BS_YEAR + 1);
           iconInput.value = cat.icon;
           colorInput.value = cat.color;
         } else {
-          titleEl.textContent = 'New Fixed Savings Category';
+          titleEl.textContent = appState.lang === 'ne' ? 'नयाँ निश्चित बचत शीर्षक' : 'New Fixed Savings Category';
           idInput.value = '';
           nameInput.value = '';
-          targetInput.value = '';
+          targetInput.value = '10000';
+          rateInput.value = '8';
+          retMonthInput.value = appState.simulatedMonth;
+          retYearInput.value = BS_YEAR + 1;
           iconInput.value = 'fa-piggy-bank';
           colorInput.value = '#E11D48';
         }
 
         modal.classList.remove('hidden');
         modal.classList.add('flex');
+        updateCategoryModalTrajectoryPreview();
       }
 
       document.getElementById('categoryForm').addEventListener('submit', function (e) {
@@ -2195,6 +2508,9 @@
         const editId = document.getElementById('editCategoryId').value;
         const name = document.getElementById('categoryNameInput').value.trim();
         const target = Math.max(0, Number(document.getElementById('categoryTargetInput').value) || 0);
+        const annualRate = Math.max(0, Number(document.getElementById('categoryRateInput').value) || 0);
+        const returnMonth = document.getElementById('categoryReturnMonthInput').value || 'Mangsir';
+        const returnYear = Number(document.getElementById('categoryReturnYearInput').value) || (BS_YEAR + 1);
         const icon = document.getElementById('categoryIconInput').value;
         const color = document.getElementById('categoryColorInput').value;
 
@@ -2203,12 +2519,12 @@
         if (editId) {
           const idx = appState.categories.findIndex(c => c.id === editId);
           if (idx !== -1) {
-            appState.categories[idx] = { ...appState.categories[idx], name, target, icon, color };
+            appState.categories[idx] = { ...appState.categories[idx], name, target, annualRate, returnMonth, returnYear, icon, color };
           }
-          showToast(`Updated "${name}"`);
+          showToast(`Updated "${name}" (Returns ${returnMonth} ${returnYear})`);
         } else {
-          appState.categories.push({ id: 'cat_' + Date.now(), name, target, icon, color });
-          showToast(`Added "${name}" category`);
+          appState.categories.push({ id: 'cat_' + Date.now(), name, target, annualRate, returnMonth, returnYear, icon, color });
+          showToast(`Added "${name}" (Returns ${returnMonth} ${returnYear})`);
         }
 
         saveState();
@@ -2256,8 +2572,17 @@
       // Profile Settings & Sign Out
       document.getElementById('openProfileSettingsBtn').addEventListener('click', () => {
         const modal = document.getElementById('profileSettingsModal');
-        document.getElementById('profileDisplayName').textContent = appState.user ? appState.user.name : 'User';
+        const userName = appState.user ? appState.user.name : 'User';
+        document.getElementById('profileDisplayName').textContent = userName;
         document.getElementById('profileDisplayContact').textContent = appState.user ? appState.user.contact : '';
+        const initialsEl = document.getElementById('profileInitialsBadge');
+        if (initialsEl) initialsEl.textContent = userName.charAt(0).toUpperCase();
+        const providerBadge = document.getElementById('profileAuthProviderBadge');
+        if (providerBadge && appState.user) {
+          const providerLabel = appState.user.provider === 'google' ? 'Google' : 'Email';
+          const remLabel = appState.user.rememberMe !== false ? 'Remembered' : 'Session';
+          providerBadge.textContent = `${providerLabel} • ${remLabel}`;
+        }
         updateReminderStatusUI();
         modal.classList.remove('hidden');
         modal.classList.add('flex');
@@ -2265,6 +2590,7 @@
 
       document.getElementById('signOutBtn').addEventListener('click', () => {
         closeModal('profileSettingsModal');
+        sessionStorage.removeItem(SESSION_KEY);
         if (appState.user) {
           appState.user.onboarded = false;
           saveState();
@@ -2377,10 +2703,14 @@
 
       function refreshDashboard() {
         const greetingEl = document.getElementById('headerUserGreeting');
+        const badgeNameEl = document.getElementById('headerUserBadgeName');
         if (appState.user && greetingEl) {
           greetingEl.textContent = appState.lang === 'ne'
             ? `नमस्ते, ${appState.user.name}`
             : `Namaste, ${appState.user.name}`;
+        }
+        if (appState.user && badgeNameEl) {
+          badgeNameEl.textContent = appState.user.name.split(' ')[0];
         }
         renderPayDayBanner();
         renderKPIs();
